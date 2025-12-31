@@ -1,0 +1,25 @@
+/* Force full-width navbar and override Bootstrap */
+nav.main-navbar {
+    width: 100%;
+    background: linear-gradient(90deg, #3a5ba0 0%, #0c1d3d 100%) !important;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Brand */
+nav.main-navbar .navbar-brand {
+    color: white !important;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+/* Links */
+nav.main-navbar .nav-link {
+    color: white !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+nav.main-navbar .nav-link:hover {
+    color: #ffdf5d !important;
+}

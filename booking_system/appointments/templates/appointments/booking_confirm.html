@@ -1,0 +1,8 @@
+{% extends  'appointments/base.html' %}
+{% block content %}
+<h3>Booking Confirmed</h3>
+<p>Service: {{ appointment.service.name }}</p>
+<p>Date & Time: {{ appointment.slot.start|date:"D, d M Y H:i" }}</p>
+<p>Notes: {{ appointment.notes }}</p>
+<a href="{% url 'my_appointments' %}">My Appointments</a>
+{% endblock %}

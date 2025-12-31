@@ -1,0 +1,43 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="text-center py-5" style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%); color: white; border-radius: 10px;">
+  <h1 class="fw-bold mb-3">Welcome to AppointHub</h1>
+  <p class="lead mb-0">Book your appointments easily — anytime, anywhere!</p>
+</section>
+
+<!-- Services Section -->
+<div class="container my-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-semibold">Our Services</h2>
+    <p class="text-muted">Choose from a range of professional services below.</p>
+  </div>
+
+  <div class="row g-4">
+    {% for s in services %}
+    <div class="col-md-4 col-sm-6">
+      <div class="card h-100 shadow-sm border-primary border-2">
+        {% if s.image %}
+          <img src="{{ s.image.url }}" class="card-img-top" alt="{{ s.name }}" style="height: 220px; object-fit: cover; border-top-left-radius: .5rem; border-top-right-radius: .5rem;">
+        {% else %}
+          <img src="https://via.placeholder.com/400x220.png?text=No+Image" class="card-img-top" alt="{{ s.name }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title text-primary">{{ s.name }}</h5>
+          <p class="card-text text-muted">{{ s.description|truncatechars:90 }}</p>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-center">
+          <a href="{% url 'service_detail' s.pk %}" class="btn btn-outline-primary px-4 py-2">View & Book</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-center text-muted">No services available right now.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
+
+

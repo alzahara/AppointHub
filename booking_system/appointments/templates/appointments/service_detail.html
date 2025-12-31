@@ -1,0 +1,29 @@
+{% extends  'appointments/base.html' %}
+{% block content %}
+<h2>{{ service.name }}</h2>
+<p>{{ service.description }}</p>
+
+<h4>Available Slots</h4>
+{% if slots %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="list-group mb-3">
+      {% for slot in form.fields.slot.queryset %}
+        <label class="list-group-item">
+          <input type="radio" name="slot" value="{{ slot.pk }}" {% if forloop.first %}checked{% endif %}>
+          {{ slot.start|date:"D, d M Y H:i" }} ({{ service.duration_minutes }} mins)
+        </label>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.notes.label_tag }} {{ form.notes }}
+    </div>
+
+    <button class="btn btn-success">Confirm Booking</button>
+  </form>
+{% else %}
+  <p>No available slots. Please contact admin.</p>
+{% endif %}
+{% endblock %}

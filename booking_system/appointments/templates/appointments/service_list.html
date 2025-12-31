@@ -1,0 +1,28 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">All Services</h2>
+
+  <div class="row">
+    {% for s in services %}
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">
+              <a href="{% url 'service_detail' s.pk %}" class="text-decoration-none text-dark">
+                {{ s.name }}
+              </a>
+            </h5>
+            <p class="card-text mb-1"><strong>Duration:</strong> {{ s.duration_minutes }} mins</p>
+            <p class="card-text"><strong>Price:</strong> {{ s.price }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 text-center">
+        <p>No services found.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
